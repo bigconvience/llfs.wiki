@@ -1,11 +1,11 @@
-# C11 Language
+# C11(N1570) Language support
 ## Expressions
 1. Primary expressions
 - [x] identifier
 - [x] constant
 - [x] string-literal
 - [x] ( expression )
-- [] generic-seletion
+- [x] generic-seletion
 
 2. Postfix operators
 - [x] Array subscripting
@@ -17,7 +17,7 @@
 3. Unary operators
 - [x] Prefix increment and decrement operators
 - [x] Address and indirection operators
-- [] Unary arithmetic operators: & * + - ~ !
+- [x] Unary arithmetic operators: & * + - ~ !
 - [x] The sizeof and _Alignof operators
 
 4. Binary operators
@@ -48,7 +48,8 @@
 - [] _Thread_local
 - [] auto
 - [] register
-###Type specifiers
+
+### Type specifiers
 - [] void
 - [x] char
 - [x] short
@@ -64,9 +65,44 @@
 - [] struct-or-union-specifier
 - [x] enum-specifier
 - [] typedef-name
-##Function specifiers
+
+### Type qualifiers
+- [*] const
+- [] restrict
+- [] volatile
+- [] Atomic
+
+### Function specifiers
 - [] inline
 - [] _Noreturn
+
+### Alignment specifier
+- [x] _Alignas ( type-name )
+- [x] _Alignas ( type-name )
+
+## Declarators
+### Pointer declarators
+- [x] *** type-qualifier-list<sub>opt</sub>
+- [] *** type-qualifier-list<sub>opt</sub> pointer
+
+### Array declarators
+- [x] direct-declarator [ type-qualifier-list<sub>opt</sub> assignment-expressionopt ]
+- [] direct-declarator [ static type-qualifier-list<sub>opt</sub> assignment-expression ]
+- [] direct-declarator [ type-qualifier-list static assignment-expression ]
+- [] direct-declarator [ type-qualifier-list<sub>opt</sub> *** ]
+
+### Function declarators (including prototypes)
+- [x] direct-declarator ( parameter-type-list )
+- [] direct-declarator ( parameter-type-list, ... )
+- [x] direct-declarator ( identifier-list<sub>opt</sub> )
+
+## Initialization
+- [x] assignment-expression
+- [x] { initializer-list , [ constant-expression ] = initializer }
+- [x] { initializer-list , [ . identifier ] = initializer }
+
+## Static assertions
+-[] _Static_assert ( constant-expression , string-literal ) ;
 
 ## Statements and blocks
 - [x] Labeled statements
@@ -87,21 +123,27 @@
 
 2. External object definitions
 
-#GNU C extensions
+
+# GNU C extensions support
 - [x] Statements and Declarations in Expressions
 - [x] Conditionals with Omitted Operands 
 - [x] Case Ranges
 
-#References
+# References
 [N1570](https://www.sigbus.info/n1570)
 [cppreference](https://en.cppreference.com/w/c)
 [GUN C extensions](https://gcc.gnu.org/onlinedocs/gcc/index.html#toc-Extensions-to-the-C-Language-Family)
 [chibicc](https://github.com/rui314/chibicc)
 [TinyCC](https://repo.or.cz/tinycc.git)
 
-#Test case
-## chibicc
+# chibicc test case passed
+- [] alignof.c
 - [x] alloca.c
+- [x] arith.c
+- [] asm.c
+- [] atomic.c
+- [] function.c
+- [x] generic.c
 - [x] pointer.c
 - [x] variable.c
 - [] vla.c
